@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "TT26txj8UpU=",
+  "success": true,
+  "projectFilePath": "E:\\Amr\\Furniture Display\\Furniture Display\\Furniture Display.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Dell 5470\\.nuget\\packages\\nmodbus\\3.0.81\\nmodbus.3.0.81.nupkg.sha512"
+  ],
+  "logs": []
+}
