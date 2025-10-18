@@ -50,9 +50,17 @@
         "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
           "dependencies": {
+            "LibVLCSharp.WinForms": {
+              "target": "Package",
+              "version": "[3.9.4, )"
+            },
             "NModbus": {
               "target": "Package",
               "version": "[3.0.81, )"
+            },
+            "VideoLAN.LibVLC.Windows": {
+              "target": "Package",
+              "version": "[3.0.21, )"
             }
           },
           "imports": [

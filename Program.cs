@@ -30,7 +30,15 @@ class drawer_unit
             Console.WriteLine("Directory "  +directory+ " not found");
             return ("");
         }
-        
+
+        catch(IndexOutOfRangeException)
+        {
+
+            Console.WriteLine("Directory " + directory + " has no files");
+            return ("");
+        }
+
+
 
     }
     public  int get_currnt_drawer()
@@ -56,11 +64,10 @@ class drawer_unit
         Console.WriteLine("drawer " + drawer_index + " opened");  // to be replaced
                                                                   // open current drawer index
                                                                   //PictureBox pbox = f.Controls.GetType(PictureBox);
-        
-        Console.WriteLine(Get_image_path(Convert.ToInt32(f1.Name), drawer_index));
-        f1.SetImage("C:\\DSCI0052.JPG");
-        //f;
-        //System.Drawing.Image = System.Drawing.Image.FromFile("C:\\DSCI0052.JPG");
+        string path = Get_image_path(Convert.ToInt32(f1.Name), drawer_index);
+        Console.WriteLine(path);
+        f1.SetImage(path);
+       
         current_drawer = drawer_index;
 
         
@@ -72,6 +79,14 @@ class drawer_unit
 
         //close all drawers
         current_drawer = 0;
+        string path = Get_image_path(Convert.ToInt32(f2.Name), current_drawer);
+        Console.WriteLine(path);
+        //f2.SetImage(path);
+        //f2.PlayVideo(path);
+        f2.PlayVideo(path);
+
+
+
         Console.WriteLine("All drawers Closed");
     
     
