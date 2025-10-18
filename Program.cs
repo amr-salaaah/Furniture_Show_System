@@ -15,11 +15,22 @@ class drawer_unit
 {
     int current_drawer;
 
-    private string Get_image_path(int drawer_index, int unit_index)
+    private string Get_image_path( int unit_index, int drawer_index)
     {
-
-
-        return ("");
+        string directory="";
+        string[] files;    
+        try
+        {
+             directory =Environment.CurrentDirectory + "\\data\\images\\" + Convert.ToString(unit_index) + "\\" + Convert.ToString(drawer_index);
+            files = Directory.GetFiles(directory);
+            return (files[0]);
+        }
+        catch(DirectoryNotFoundException )
+        {
+            Console.WriteLine("Directory "  +directory+ " not found");
+            return ("");
+        }
+        
 
     }
     public  int get_currnt_drawer()
@@ -44,7 +55,9 @@ class drawer_unit
             //close current drawer index
         Console.WriteLine("drawer " + drawer_index + " opened");  // to be replaced
                                                                   // open current drawer index
-        //PictureBox pbox = f.Controls.GetType(PictureBox);
+                                                                  //PictureBox pbox = f.Controls.GetType(PictureBox);
+        
+        Console.WriteLine(Get_image_path(Convert.ToInt32(f1.Name), drawer_index));
         f1.SetImage("C:\\DSCI0052.JPG");
         //f;
         //System.Drawing.Image = System.Drawing.Image.FromFile("C:\\DSCI0052.JPG");
