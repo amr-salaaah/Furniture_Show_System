@@ -15,3 +15,21 @@ E:\Amr\Furniture Display\Furniture Display\obj\Debug\net8.0\ref\Furniture Displa
 E:\Amr\Furniture Display\Furniture Display\bin\Debug\net8.0\NModbus.dll
 E:\Amr\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.csproj.AssemblyReference.cache
 E:\Amr\Furniture Display\Furniture Display\obj\Debug\net8.0\Furnitur.59AD1ACC.Up2Date
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0\Furniture Display.exe
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0\Furniture Display.deps.json
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0\Furniture Display.runtimeconfig.json
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0\Furniture Display.dll
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0\Furniture Display.pdb
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0\NModbus.dll
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.csproj.AssemblyReference.cache
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.GeneratedMSBuildEditorConfig.editorconfig
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.AssemblyInfoInputs.cache
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.AssemblyInfo.cs
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.csproj.CoreCompileInputs.cache
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.sourcelink.json
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furnitur.59AD1ACC.Up2Date
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.dll
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\refint\Furniture Display.dll
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.pdb
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\Furniture Display.genruntimeconfig.cache
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0\ref\Furniture Display.dll

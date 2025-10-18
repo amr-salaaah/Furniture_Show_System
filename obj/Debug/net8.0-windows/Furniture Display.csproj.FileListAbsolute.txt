@@ -1,0 +1,22 @@
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\Furniture Display.exe
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\Furniture Display.deps.json
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\Furniture Display.runtimeconfig.json
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\Furniture Display.dll
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\Furniture Display.pdb
+F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\NModbus.dll
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.csproj.AssemblyReference.cache
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.GeneratedMSBuildEditorConfig.editorconfig
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.AssemblyInfoInputs.cache
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.AssemblyInfo.cs
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.csproj.CoreCompileInputs.cache
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.sourcelink.json
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furnitur.59AD1ACC.Up2Date
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.dll
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\refint\Furniture Display.dll
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.pdb
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.genruntimeconfig.cache
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\ref\Furniture Display.dll
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture_Display.Form1.resources
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture_Display.Form2.resources
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture_Display.Form3.resources
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.csproj.GenerateResource.cache

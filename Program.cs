@@ -1,6 +1,12 @@
-﻿using Modbus;
+﻿using Furniture_Display;
+using Modbus;
 using System;
 using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using System.Drawing;
+using static System.Net.Mime.MediaTypeNames;
+using MultiMonitorImages;
+using System.Reflection;
 
 // See https://aka.ms/new-console-template for more information
 //Console.WriteLine("Hello, World!");
@@ -8,6 +14,14 @@ using System.Runtime.InteropServices;
 class drawer_unit
 {
     int current_drawer;
+
+    private string Get_image_path(int drawer_index, int unit_index)
+    {
+
+
+        return ("");
+
+    }
     public  int get_currnt_drawer()
     { return(current_drawer ); }
 
@@ -18,8 +32,8 @@ class drawer_unit
         //close element
         current_drawer = 0;
     }
-
-        public void show_element(int drawer_index)
+      
+        public void show_element(ref ImageDisplayForm f1,int drawer_index)
     {
        /* if (current_drawer == drawer_index )
         {
@@ -29,13 +43,18 @@ class drawer_unit
         { */
             //close current drawer index
         Console.WriteLine("drawer " + drawer_index + " opened");  // to be replaced
-            // open current drawer index
-
+                                                                  // open current drawer index
+        //PictureBox pbox = f.Controls.GetType(PictureBox);
+        f1.SetImage("C:\\DSCI0052.JPG");
+        //f;
+        //System.Drawing.Image = System.Drawing.Image.FromFile("C:\\DSCI0052.JPG");
         current_drawer = drawer_index;
+
+        
     //}
     }
 
-    public void show_default() 
+    public void show_default(ref ImageDisplayForm f2) 
     {
 
         //close all drawers
@@ -50,8 +69,13 @@ class drawer_unit
 
 
 }
+
+
+
 class Program
 {
+
+    [STAThread]
     static void Main(string[] args)
     {
         bool[] sensor_readings;
@@ -59,14 +83,11 @@ class Program
         ushort num_of_units = 3;
         ushort num_readings = ((ushort)(drawers_per_unit * num_of_units));
        drawer_unit[] drawers = new drawer_unit[num_of_units];
-        bool[,] last_reading = new bool[num_of_units, drawers_per_unit];
+        Thread[] formThread = new Thread[num_of_units];
+        ImageDisplayForm[] forms = new ImageDisplayForm[num_of_units];
+               bool[,] last_reading = new bool[num_of_units, drawers_per_unit];
 
-        ushort u_index, d_index;
-        void map_coil(ushort coil_number, ushort unit_index, ushort drawer_index  )
-        {
-
-
-        }
+      
 
         for (int i = 0; i < num_of_units; i++) 
         {
@@ -74,8 +95,72 @@ class Program
         }
 
 
+
+
+
+
+
+
+
+
+
+        // Get all connected screens
+        var screens = Screen.AllScreens;
+
+        // For each screen, create a new thread and show a form there
+        for (int i = 0;  i < num_of_units; i++)
+        {
+            int screenIndex = i;
+
+            Thread t = new Thread(() =>
+            {
+                System.Windows.Forms.Application.EnableVisualStyles();
+                System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
+
+/*
+                PictureBox pictureBox = new PictureBox
+                {
+                   //Image = System.Drawing.Image.FromFile("C:\\DSCI0052.JPG"),
+                    Dock = DockStyle.Fill,
+                    SizeMode = PictureBoxSizeMode.Zoom // or StretchImage, CenterImage
+                };
+
+                */
+
+
+                // Create the form
+                ImageDisplayForm form = new(screens[0].Bounds)
+                {
+                    
+                    Name = $"{screenIndex + 1}",
+                    Text = $"Display {screenIndex + 1}",
+                    //StartPosition = FormStartPosition.Manual,
+                   // WindowState = FormWindowState.Maximized,
+                    // Bounds = screens[screenIndex].Bounds // << position form on that monitor
+
+                                       
+                };
+               // form.Controls.Add(pictureBox);
+               // form.Tag = pictureBox;
+               // form.A
+
+
+
+                forms[screenIndex] = form;
+
+                System.Windows.Forms.Application.Run(forms[screenIndex]);
+            });
+
+            t.SetApartmentState(ApartmentState.STA);
+            t.Start();
+        }
+
         //ModbusDriver Mbus = new ModbusDriver();
         //Mbus.StartModbusTcpSlave();
+
+
+
+        Thread.Sleep(2000);
         while (true)
         {
 
@@ -111,7 +196,7 @@ class Program
                         if ( current_reading && ((last_reading[i,j] == false)|| drawers[i].get_currnt_drawer()==0))
 
                         {
-                            drawers[i].show_element(j+1);
+                            drawers[i].show_element(ref forms[i],j +1);
                             
                             
 
@@ -135,7 +220,7 @@ class Program
                     last_reading[i,j] = current_reading;
                     }
 
-                    if (acc == false) {  drawers[i].show_default() ; };
+                    if (acc == false) {  drawers[i].show_default(ref forms[i]) ; };
 
                     
 
@@ -146,17 +231,7 @@ class Program
             
 
 
-
-            
-
-
-            
-
-
-
-
-
-            Thread.Sleep(5000);
+            Thread.Sleep(2000);
 
 
 
