@@ -131,6 +131,20 @@ private PictureBox pictureBox;
 
 
         }
+
+        public void playmedia(string path)
+        {
+              string[]  VideoExtensions = { ".mp4", ".avi", ".mov", ".wmv", ".flv", ".mkv", ".webm", ".mpeg", ".mpg" };
+            
+            if (VideoExtensions.Contains( Path.GetExtension(path).ToLower()))
+                
+                    PlayVideo(path);
+            else
+                     SetImage(path);
+
+
+
+        }
         public void PlayVideo(string path)
         {
 
@@ -214,7 +228,7 @@ public void SetImage(string newImagePath)
                //_mediaPlayer.Stop();
                 videoplaying = false;
                 Mplayer.controls.stop();
-               // pictureBox.Visible = true;
+               pictureBox.Visible = true;
                 player.close();
                 //Mplayer.close();
                 var proc = Process.GetProcessesByName("wmplayer");

@@ -66,7 +66,7 @@ class drawer_unit
                                                                   //PictureBox pbox = f.Controls.GetType(PictureBox);
         string path = Get_image_path(Convert.ToInt32(f1.Name), drawer_index);
         Console.WriteLine(path);
-        f1.SetImage(path);
+        f1.playmedia(path);
        
         current_drawer = drawer_index;
 
@@ -75,6 +75,7 @@ class drawer_unit
     }
 
     public void show_default(ref ImageDisplayForm f2) 
+
     {
 
         //close all drawers
@@ -83,7 +84,7 @@ class drawer_unit
         Console.WriteLine(path);
         //f2.SetImage(path);
         //f2.PlayVideo(path);
-        f2.PlayVideo(path);
+        f2.playmedia(path);
 
 
 
@@ -145,38 +146,46 @@ class Program
                 System.Windows.Forms.Application.EnableVisualStyles();
                 System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
 
-/*
-                PictureBox pictureBox = new PictureBox
-                {
-                   //Image = System.Drawing.Image.FromFile("C:\\DSCI0052.JPG"),
-                    Dock = DockStyle.Fill,
-                    SizeMode = PictureBoxSizeMode.Zoom // or StretchImage, CenterImage
-                };
+                /*
+                                PictureBox pictureBox = new PictureBox
+                                {
+                                   //Image = System.Drawing.Image.FromFile("C:\\DSCI0052.JPG"),
+                                    Dock = DockStyle.Fill,
+                                    SizeMode = PictureBoxSizeMode.Zoom // or StretchImage, CenterImage
+                                };
 
-                */
+                                */
 
 
                 // Create the form
-                ImageDisplayForm form = new(screens[0].Bounds)
+                try
                 {
-                    
-                    Name = $"{screenIndex + 1}",
-                    Text = $"Display {screenIndex + 1}",
-                    //StartPosition = FormStartPosition.Manual,
-                   // WindowState = FormWindowState.Maximized,
-                    // Bounds = screens[screenIndex].Bounds // << position form on that monitor
+                    ImageDisplayForm form = new(screens[screenIndex].Bounds)
+                    {
 
-                                       
-                };
+                        Name = $"{screenIndex + 1}",
+                        Text = $"Display {screenIndex + 1}",
+                        //StartPosition = FormStartPosition.Manual,
+                        // WindowState = FormWindowState.Maximized,
+                        // Bounds = screens[screenIndex].Bounds // << position form on that monitor
+
+
+                    };
+
+                    forms[screenIndex] = form;
+
+                    System.Windows.Forms.Application.Run(forms[screenIndex]);
+                }
+                catch (System.IndexOutOfRangeException)
+                {
+                    Console.WriteLine("screen "+(screenIndex + 1)+ " not connected");
+                }
                // form.Controls.Add(pictureBox);
                // form.Tag = pictureBox;
                // form.A
 
 
 
-                forms[screenIndex] = form;
-
-                System.Windows.Forms.Application.Run(forms[screenIndex]);
             });
 
             t.SetApartmentState(ApartmentState.STA);
@@ -224,7 +233,15 @@ class Program
                         if ( current_reading && ((last_reading[i,j] == false)|| drawers[i].get_currnt_drawer()==0))
 
                         {
-                            drawers[i].show_element(ref forms[i],j +1);
+
+                        try
+                        {
+                            drawers[i].show_element(ref forms[i], j + 1);
+                        }
+                        catch (System.NullReferenceException)
+                        {
+                            Console.WriteLine("screen " + (i + 1) + " not connected");
+                        }
                             
                             
 
@@ -232,7 +249,14 @@ class Program
                         else if (!current_reading && ((last_reading[i, j] == true)))
                         {
 
-                        drawers[i].close_element(j + 1);
+                        try
+                        {
+                            drawers[i].close_element(j + 1);
+                        }
+                        catch (System.NullReferenceException)
+                        {
+                            Console.WriteLine("screen " + (i + 1) + " not connected");
+                        }
 
 
                     }
@@ -247,14 +271,21 @@ class Program
 
                     last_reading[i,j] = current_reading;
                     }
-
-                    if (acc == false) {  drawers[i].show_default(ref forms[i]) ; };
-
-                    
-
-
-
+                try
+                {
+                    if (acc == false) { drawers[i].show_default(ref forms[i]); }
+                    ;
                 }
+                catch (System.NullReferenceException)
+                {
+                    Console.WriteLine("screen " + (i + 1) + " not connected");
+                }
+
+
+
+
+
+            }
 
             
 
