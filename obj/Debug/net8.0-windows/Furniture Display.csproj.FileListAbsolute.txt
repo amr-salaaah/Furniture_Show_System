@@ -16,9 +16,6 @@ F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\refint\Furniture
 F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.pdb
 F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.genruntimeconfig.cache
 F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\ref\Furniture Display.dll
-F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture_Display.Form1.resources
-F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture_Display.Form2.resources
-F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture_Display.Form3.resources
 F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Furniture Display.csproj.GenerateResource.cache
 F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\libvlc\win-x64\libvlc.dll
 F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\libvlc\win-x64\libvlc.lib
@@ -875,3 +872,4 @@ F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\Interop.QuartzTy
 F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\AxInterop.WMPLib.dll
 F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\Interop.WMPLib.dll
 F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\AxInterop.WMPLib.dll
+F:\Furniture Display\Furniture Display\obj\Debug\net8.0-windows\MultiMonitorImages.ImageDisplayForm.resources

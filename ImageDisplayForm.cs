@@ -3,8 +3,11 @@ using LibVLCSharp.Shared;
 using LibVLCSharp.WinForms;
 using MediaPlayer;
 using System;
+using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using WMPLib;
 
@@ -12,24 +15,43 @@ namespace MultiMonitorImages
 {
     public class ImageDisplayForm : Form
     {
-        private PictureBox pictureBox;
+  
+
+private PictureBox pictureBox;
         //private WindowsMediaPlayer player;
         private readonly LibVLC _libVLC;
-        private readonly LibVLCSharp.Shared.MediaPlayer _mediaPlayer;
+      //  private readonly LibVLCSharp.Shared.MediaPlayer _mediaPlayer;
         private readonly VideoView _videoView;
-        private string videoPath="";
+        private string videoPath = "";
         private string videostate;
+        private bool videoplaying = false;
         //private Panel videopanel;
         Panel videoPanel = new Panel
         {
             Dock = DockStyle.Fill,
-            BackColor = Color.Black
+            BackColor = Color.Black,
+            Visible = true
         };
-        AxWindowsMediaPlayer player = new AxWindowsMediaPlayer();
+        WindowsMediaPlayer Mplayer = new WindowsMediaPlayer
+        {
+            uiMode = "full",
+            // settings.setMode("loop", true),
+            //fullScreen = true
+
+        };
+        AxWindowsMediaPlayer player = new AxWindowsMediaPlayer
+        {
+            Visible = true,
+            //uiMode  = "full"
+
+        };
+
         //player.Dock = DockStyle.Fill;
         public ImageDisplayForm( Rectangle screenBounds)
         {
-            StartPosition = FormStartPosition.Manual;
+            Width = 1280;
+            Height = 1300;
+            StartPosition = FormStartPosition.CenterScreen;
             Bounds = screenBounds;
            // FormBorderStyle = FormBorderStyle.None;  to be enabled to remove title bar
             WindowState = FormWindowState.Maximized;
@@ -38,7 +60,9 @@ namespace MultiMonitorImages
             pictureBox = new PictureBox
             {
                 Dock = DockStyle.Fill,
-                SizeMode = PictureBoxSizeMode.Zoom
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Visible = true,
+
             };
 
             Controls.Add(pictureBox);
@@ -46,26 +70,49 @@ namespace MultiMonitorImages
             Core.Initialize();
             // Initialize LibVLC and components
            
-            Controls.Add(videoPanel);
+            //Controls.Add(videoPanel);
 
-
+            /*
             _libVLC = new LibVLC("--vout=direct3d11");
             _mediaPlayer = new LibVLCSharp.Shared.MediaPlayer(_libVLC);
             _mediaPlayer.Hwnd = videoPanel.Handle;
-
-
+            */
+            /*
             _videoView = new VideoView
             {
                 Dock = DockStyle.Fill,
                 MediaPlayer = _mediaPlayer
             };
             Controls.Add(_videoView);
-
+            */
 
             
             Controls.Add(player);
+            Shown += (s, e) =>
+            {
+                player.Dock = DockStyle.Fill;
+                player.settings.autoStart = true;
+                player.uiMode = "none"; // hides WMP controls
+                player.stretchToFit = true;
+                player.settings.enableErrorDialogs = true;
+                player.settings.autoStart = true;
+                player.stretchToFit = true;
+                player.enableContextMenu = false;
+                player.uiMode = "none";
+                player.settings.mute = false;
 
-            
+                // Force software rendering
+                player.settings.setMode("loop", true);
+
+                pictureBox.Visible = false;
+
+               // player.URL = "F:\\Furniture Display\\Furniture Display\\bin\\Debug\\net8.0-windows\\data\\images\\1\\0\\Feed.mp4";
+               // player.Ctlcontrols.play();
+                // player.settings.setMode("showFrames", true);
+                // player.URL = @"F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\data\images\1\0\Feed.mp4";
+                //player.Ctlcontrols.play();
+            };
+
 
             // Load += VideoForm_Load;
             // player = new WindowsMediaPlayer();
@@ -86,6 +133,14 @@ namespace MultiMonitorImages
         }
         public void PlayVideo(string path)
         {
+
+            try
+            {
+                Mplayer.fullScreen = true;
+            }
+            catch (COMException)
+            {
+            }
             if (InvokeRequired)
             {
                 Invoke(new Action(() => PlayVideo(path)));
@@ -94,21 +149,39 @@ namespace MultiMonitorImages
 
             try
             {
-                videostate = Convert.ToString(_mediaPlayer.IsPlaying);
+                //videostate = Convert.ToString(player.IsPlaying);
+                
                 //if (!_mediaPlayer.IsPlaying)
-                    if (player.playState != WMPLib.WMPPlayState.wmppsPlaying)
+                // if (player.playState != WMPLib.WMPPlayState.wmppsPlaying)
+                if (!videoplaying && path != "")
 
 
-                    {
+                {
+                    //Console.WriteLine(Convert.ToString(Mplayer.playState));
                     // if (pictureBox.Image != null)
                     pictureBox.Image = null;
-                    
-                //_mediaPlayer.Hwnd = videoPanel.Handle;
+
+                    //_mediaPlayer.Hwnd = videoPanel.Handle;
                     // _mediaPlayer.Play(new Media(_libVLC, path, FromType.FromPath));
-                    player.URL = path;
-                    player.Ctlcontrols.play();
+
+                    //Mplayer.openPlayer(path);
+                    
+                   // Shown += (s, e) =>
+                    //{
+                        player.URL = path;
+                        player.Ctlcontrols.play();
+
+                        videoplaying = true;
+                        pictureBox.Visible = false;
+                         player.URL = path;
+                        player.Ctlcontrols.play();
+                        // Console.WriteLine(Convert.ToString(Mplayer.playState));
+
+                   // };
 
                 }
+
+         
                 // Console.WriteLine(_mediaPlayer.State);
             }
             catch (System.ArgumentNullException)
@@ -116,11 +189,14 @@ namespace MultiMonitorImages
             {
                 Console.WriteLine("video not found");
             }
+
         }
 
- 
-        // ✅ Function to update the image from anywhere (thread-safe)
-        public void SetImage(string newImagePath)
+
+        
+
+// ✅ Function to update the image from anywhere (thread-safe)
+public void SetImage(string newImagePath)
         {
             if (InvokeRequired)
             {
@@ -134,21 +210,22 @@ namespace MultiMonitorImages
                 if (pictureBox.Image != null)
                     pictureBox.Image.Dispose();
                 //PlayVideo("");
-                _mediaPlayer.Stop();
-                player.Ctlcontrols.stop();
+               //
+               //_mediaPlayer.Stop();
+                videoplaying = false;
+                Mplayer.controls.stop();
+               // pictureBox.Visible = true;
+                player.close();
+                //Mplayer.close();
+                var proc = Process.GetProcessesByName("wmplayer");
+                if (proc.Length > 0)
+                {
+                    proc[proc.Length - 1].Kill();
+                }
+                //player.Ctlcontrols.stop();
                 pictureBox.Image = Image.FromFile(newImagePath);
             }
         }
-        /*
-        public void PlayVideo(string path)
-        {
-            SetImage("");
-            if (System.IO.File.Exists(path))
-            {
-                player.URL = path;
-                player.openPlayer(path);
-            }
-        }
-        */
+       
     }
 }
