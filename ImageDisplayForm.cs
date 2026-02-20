@@ -11,13 +11,33 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using WMPLib;
 
+
 namespace MultiMonitorImages
 {
     public class ImageDisplayForm : Form
     {
-  
 
-private PictureBox pictureBox;
+        [DllImportAttribute("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int LPAR);
+        [DllImportAttribute("user32.dll")]
+        public static extern bool ReleaseCapture();
+
+        const int WM_NCLBUTTONDOWN = 0xA1;
+        const int HT_CAPTION = 0x2;
+
+        private void move_window(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                ReleaseCapture();
+                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HT_CAPTION, 0);
+            }
+        }
+        
+            
+        
+
+        private PictureBox pictureBox;
         //private WindowsMediaPlayer player;
         private readonly LibVLC _libVLC;
       //  private readonly LibVLCSharp.Shared.MediaPlayer _mediaPlayer;
@@ -46,22 +66,27 @@ private PictureBox pictureBox;
 
         };
 
-        //player.Dock = DockStyle.Fill;
+        //player.Dock = DockStyle.Fill
         public ImageDisplayForm( Rectangle screenBounds)
         {
             Width = 1280;
             Height = 1300;
-            StartPosition = FormStartPosition.CenterScreen;
-            Bounds = screenBounds;
-           // FormBorderStyle = FormBorderStyle.None;  to be enabled to remove title bar
+             StartPosition = FormStartPosition.CenterScreen;
+             Bounds = screenBounds;
+            TopMost = false;
+            //WindowState = FormWindowState.Maximized;
+            //FormBorderStyle = FormBorderStyle.None;// to be enabled to remove title bar
             WindowState = FormWindowState.Maximized;
             BackColor = Color.Black;
-
+            
+            //FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             pictureBox = new PictureBox
             {
                 Dock = DockStyle.Fill,
                 SizeMode = PictureBoxSizeMode.Zoom,
                 Visible = true,
+                
+
 
             };
 

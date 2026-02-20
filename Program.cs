@@ -7,6 +7,7 @@ using System.Drawing;
 using static System.Net.Mime.MediaTypeNames;
 using MultiMonitorImages;
 using System.Reflection;
+using MonitorInfo;
 
 // See https://aka.ms/new-console-template for more information
 //Console.WriteLine("Hello, World!");
@@ -109,7 +110,7 @@ class Program
     {
         bool[] sensor_readings;
         ushort drawers_per_unit = 5;
-        ushort num_of_units = 3;
+        ushort num_of_units = 2;
         ushort num_readings = ((ushort)(drawers_per_unit * num_of_units));
        drawer_unit[] drawers = new drawer_unit[num_of_units];
         Thread[] formThread = new Thread[num_of_units];
@@ -135,6 +136,23 @@ class Program
 
         // Get all connected screens
         var screens = Screen.AllScreens;
+        
+
+        while (screens.Length != num_of_units)  // don't start unless all screens are connected
+        {
+            screens = Screen.AllScreens;
+            Console.WriteLine("Not all screens connected");
+            Thread.Sleep(2000);
+
+        }
+        string[] fixed_property = MonitorInfo.MonitorInfo.GetMonitorSerialNumbers();
+        string resultWithNewlines = string.Join("\n", fixed_property);
+        Console.WriteLine(resultWithNewlines);
+        
+
+        //Console.WriteLine(screens[0].DeviceName);
+        // Console.WriteLine(screens[0].GetHashCode);
+        //Console.WriteLine(screens[0].ToString());
 
         // For each screen, create a new thread and show a form there
         for (int i = 0;  i < num_of_units; i++)
@@ -165,12 +183,15 @@ class Program
 
                         Name = $"{screenIndex + 1}",
                         Text = $"Display {screenIndex + 1}",
+
+                        //MaximumSize = Screen.PrimaryScreen.WorkingArea.Size,
                         //StartPosition = FormStartPosition.Manual,
-                        // WindowState = FormWindowState.Maximized,
+                        //WindowState = FormWindowState.Maximized,
                         // Bounds = screens[screenIndex].Bounds // << position form on that monitor
 
-
+                        //MouseDown += new MouseEventHandler(move_window),
                     };
+                    //form.
 
                     forms[screenIndex] = form;
 
@@ -290,7 +311,7 @@ class Program
             
 
 
-            Thread.Sleep(2000);
+            Thread.Sleep(1000);
 
 
 
