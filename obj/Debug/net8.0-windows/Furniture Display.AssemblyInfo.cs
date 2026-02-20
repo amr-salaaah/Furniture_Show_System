@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Furniture Display")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+30ed031a42b58ba50c76b78f03ef7db6a8daae7d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a0605d6e31bce08669a8b23426bacbbf6860d5d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Furniture Display")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Furniture Display")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

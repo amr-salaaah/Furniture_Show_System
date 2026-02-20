@@ -8,6 +8,9 @@ using static System.Net.Mime.MediaTypeNames;
 using MultiMonitorImages;
 using System.Reflection;
 using MonitorInfo;
+using System.Configuration;
+using System.Collections.Specialized;
+using DisplayConfigHelper;
 
 // See https://aka.ms/new-console-template for more information
 //Console.WriteLine("Hello, World!");
@@ -110,7 +113,7 @@ class Program
     {
         bool[] sensor_readings;
         ushort drawers_per_unit = 5;
-        ushort num_of_units = 2;
+        ushort num_of_units = 3;
         ushort num_readings = ((ushort)(drawers_per_unit * num_of_units));
        drawer_unit[] drawers = new drawer_unit[num_of_units];
         Thread[] formThread = new Thread[num_of_units];
@@ -136,7 +139,23 @@ class Program
 
         // Get all connected screens
         var screens = Screen.AllScreens;
-        
+
+        var mappings = DisplayConfigHelper.DisplayConfigHelper.GetMonitorMappings();
+
+        foreach (var screen in Screen.AllScreens)
+        {
+            var match = mappings
+                .FirstOrDefault(m => m.ScreenDeviceName == screen.DeviceName);
+
+            if (match != null)
+            {
+                Console.WriteLine($"Screen: {screen.DeviceName}");
+                Console.WriteLine($"  Friendly: {match.FriendlyName}");
+                Console.WriteLine($"  Connector: {match.Connector}");
+            }
+        }
+
+
 
         while (screens.Length != num_of_units)  // don't start unless all screens are connected
         {
@@ -147,12 +166,15 @@ class Program
         }
         string[] fixed_property = MonitorInfo.MonitorInfo.GetMonitorSerialNumbers();
         string resultWithNewlines = string.Join("\n", fixed_property);
-        Console.WriteLine(resultWithNewlines);
+       // Console.WriteLine(resultWithNewlines);
         
 
-        //Console.WriteLine(screens[0].DeviceName);
-        // Console.WriteLine(screens[0].GetHashCode);
-        //Console.WriteLine(screens[0].ToString());
+        Console.WriteLine(screens[1].DeviceName);  
+
+       // Console.WriteLine(screens[0].GetHashCode().ToString());
+       // Console.WriteLine(screens[1].GetHashCode().ToString());
+          Console.WriteLine(screens[0].ToString());
+        Console.WriteLine(screens[1].ToString());
 
         // For each screen, create a new thread and show a form there
         for (int i = 0;  i < num_of_units; i++)
