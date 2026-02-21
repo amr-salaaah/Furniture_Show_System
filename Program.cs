@@ -11,6 +11,7 @@ using MonitorInfo;
 using System.Configuration;
 using System.Collections.Specialized;
 using DisplayConfigHelper;
+using System.Runtime.CompilerServices;
 
 // See https://aka.ms/new-console-template for more information
 //Console.WriteLine("Hello, World!");
@@ -113,68 +114,141 @@ class Program
     {
         bool[] sensor_readings;
         ushort drawers_per_unit = 5;
-        ushort num_of_units = 3;
+        ushort num_of_units = 1;
+        string[] sorted_connection_of_screens = ["HD15", "Internal", "HDMI"];   //this is the connection of each screen sorted physically at the customer's
+        string[] sorted_display_names = new string[num_of_units]; // sorted display names
+        var sortedScreens = new Screen[num_of_units]; // sorted screen bounds
         ushort num_readings = ((ushort)(drawers_per_unit * num_of_units));
        drawer_unit[] drawers = new drawer_unit[num_of_units];
         Thread[] formThread = new Thread[num_of_units];
         ImageDisplayForm[] forms = new ImageDisplayForm[num_of_units];
                bool[,] last_reading = new bool[num_of_units, drawers_per_unit];
+        ImageDisplayForm new_form = null; // a temporary form used to be passed to function show image .
 
-      
+
 
         for (int i = 0; i < num_of_units; i++) 
         {
             drawers[i] = new drawer_unit();
         }
 
-
-
-
-
-
-
-
-
+         
 
 
         // Get all connected screens
         var screens = Screen.AllScreens;
+        Thread.Sleep(5000);
+        while (screens.Length < num_of_units)  // don't start unless all screens are connected
+        {
+            screens = Screen.AllScreens;
+            Console.WriteLine("Not all screens connected");
+            Thread.Sleep(3000);
+
+        }
+        Thread.Sleep(5000);
 
         var mappings = DisplayConfigHelper.DisplayConfigHelper.GetMonitorMappings();
 
         foreach (var screen in Screen.AllScreens)
         {
-            var match = mappings
-                .FirstOrDefault(m => m.ScreenDeviceName == screen.DeviceName);
+           var match = mappings
+              .FirstOrDefault(m => m.ScreenDeviceName == screen.DeviceName);
 
             if (match != null)
             {
-                Console.WriteLine($"Screen: {screen.DeviceName}");
-                Console.WriteLine($"  Friendly: {match.FriendlyName}");
+              Console.WriteLine($"Screen: {screen.DeviceName}");
+               Console.WriteLine($"  Friendly: {match.FriendlyName}");
                 Console.WriteLine($"  Connector: {match.Connector}");
             }
         }
 
+        // string[] fixed_property = MonitorInfo.MonitorInfo.GetMonitorSerialNumbers();
+        // string resultWithNewlines = string.Join("\n", fixed_property);
+        Thread.Sleep(5000);
 
 
-        while (screens.Length != num_of_units)  // don't start unless all screens are connected
+        //this part is used to rearrange screen bounds according to the array sorted_connection_of_screens
+        /*
+        var screenWithConnector = screens
+    .Select(screen => new
+    {
+        Screen = screen,
+        Connector = mappings
+            .FirstOrDefault(m => m.ScreenDeviceName == screen.DeviceName)
+            ?.Connector
+    })
+    .ToList();
+
+        var sortedScreens = screenWithConnector
+    .OrderBy(s =>
+        Array.IndexOf(sorted_connection_of_screens, s.Connector))
+    .Select(s => s.Screen)
+    .ToArray();
+        */
+
+        /*
+
+        foreach (string s in sorted_connection_of_screens)
         {
-            screens = Screen.AllScreens;
-            Console.WriteLine("Not all screens connected");
-            Thread.Sleep(2000);
+
+            foreach(var m in mappings)
+            {
+                if (s ==  m.Connector ) // connecor is the unique property for each screen and can be changed
+
+                    sorted_display_names[i] = m.ScreenDeviceName;
+
+
+            }
+
 
         }
-        string[] fixed_property = MonitorInfo.MonitorInfo.GetMonitorSerialNumbers();
-        string resultWithNewlines = string.Join("\n", fixed_property);
-       // Console.WriteLine(resultWithNewlines);
-        
+        foreach (string s in sorted_display_names)
+        {
 
-        Console.WriteLine(screens[1].DeviceName);  
+            for (int i =0; i<num_of_units ; i++)
+            {
+                if (s == screens[i].DeviceName ) //checking screen names
 
-       // Console.WriteLine(screens[0].GetHashCode().ToString());
-       // Console.WriteLine(screens[1].GetHashCode().ToString());
-          Console.WriteLine(screens[0].ToString());
-        Console.WriteLine(screens[1].ToString());
+                    sortedScreens[i] = screens[i];  // reordering screens
+
+
+            }
+
+
+        }
+
+
+
+        */
+
+        // displaying bounds before and after sorting
+
+        /*
+        foreach (var s in screens)
+        {
+            Console.WriteLine($"{s.DeviceName}  {s.Bounds}");
+        }
+
+        for (int i = 0; i < sortedScreens.Length; i++)
+        {
+            var bounds = sortedScreens[i].Bounds;
+
+            Console.WriteLine($"Screen {i} - {bounds}");
+        }
+
+        */
+
+
+
+        // Console.WriteLine(resultWithNewlines);
+
+
+        // Console.WriteLine(screens[1].DeviceName);  
+
+        // Console.WriteLine(screens[0].GetHashCode().ToString());
+        // Console.WriteLine(screens[1].GetHashCode().ToString());
+        // Console.WriteLine(screens[0].ToString());
+        //Console.WriteLine(screens[1].ToString());
 
         // For each screen, create a new thread and show a form there
         for (int i = 0;  i < num_of_units; i++)
@@ -200,10 +274,19 @@ class Program
                 // Create the form
                 try
                 {
+                    // ImageDisplayForm form = new(screens[screenIndex].Bounds)
+                    string name = "1";
+                    if (screens[screenIndex].Bounds.X == 0) name = "1";   // assigning name of form to screen physical location because name uses the assigned folder to locate photos
+                    else if (screens[screenIndex].Bounds.X > 0) name = "2";
+                    else if (screens[screenIndex].Bounds.X < 0) name = "3";
+                                            
                     ImageDisplayForm form = new(screens[screenIndex].Bounds)
                     {
+                        
+                       //Name = $"{screenIndex + 1}",
 
-                        Name = $"{screenIndex + 1}",
+                       Name = name,
+                        
                         Text = $"Display {screenIndex + 1}",
 
                         //MaximumSize = Screen.PrimaryScreen.WorkingArea.Size,
@@ -264,8 +347,15 @@ class Program
             for (int i = 0; i < num_of_units; i++)
 
                 {
+                int L = i + 1;
+                
                 bool current_reading;
                 
+                for (int k =0; k < num_of_units; k++ )
+                {
+                    if (forms[k].Name == L.ToString()) { new_form = forms[k]; break; } // getting the corresponding form with the name assigned to it
+                }
+
 
                 Console.WriteLine("Unit status :" + (i + 1));
                      bool acc = false;
@@ -279,7 +369,8 @@ class Program
 
                         try
                         {
-                            drawers[i].show_element(ref forms[i], j + 1);
+                           // drawers[i].show_element(ref forms[i], j + 1);
+                           drawers[i].show_element(ref new_form, j + 1); // assigning the new form
                         }
                         catch (System.NullReferenceException)
                         {
