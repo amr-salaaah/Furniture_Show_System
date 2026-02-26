@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using WMPLib;
@@ -14,6 +15,7 @@ using WMPLib;
 
 namespace MultiMonitorImages
 {
+    //public event System.Windows.Forms.MouseEventHandler? MouseDoubleClick;
     public class ImageDisplayForm : Form
     {
 
@@ -54,16 +56,16 @@ namespace MultiMonitorImages
         };
         WindowsMediaPlayer Mplayer = new WindowsMediaPlayer
         {
-            uiMode = "full",
+            uiMode = "none",
             // settings.setMode("loop", true),
-            //fullScreen = true
+           // fullScreen = true
 
         };
         AxWindowsMediaPlayer player = new AxWindowsMediaPlayer
         {
             Visible = true,
             //uiMode  = "full"
-
+           // fullScreen = true,
         };
 
         //player.Dock = DockStyle.Fill
@@ -75,10 +77,11 @@ namespace MultiMonitorImages
              Bounds = screenBounds;
             TopMost = false;
             //WindowState = FormWindowState.Maximized;
-            //FormBorderStyle = FormBorderStyle.None;// to be enabled to remove title bar
+            FormBorderStyle = FormBorderStyle.None;// to be enabled to remove title bar
             WindowState = FormWindowState.Maximized;
             BackColor = Color.Black;
             
+          
             //FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             pictureBox = new PictureBox
             {
@@ -90,9 +93,12 @@ namespace MultiMonitorImages
 
             };
 
+
+           // this.DoubleClick += (_, __) => ToggleFullscreen(this);
+            //this.MouseDoubleClick += (_, __) => ToggleFullscreen(this);
             Controls.Add(pictureBox);
 
-            Core.Initialize();
+            //Core.Initialize();
             // Initialize LibVLC and components
            
             //Controls.Add(videoPanel);
@@ -125,14 +131,15 @@ namespace MultiMonitorImages
                 player.enableContextMenu = false;
                 player.uiMode = "none";
                 player.settings.mute = false;
-
+               // player.settings.setMode("fullscreen",true) ;
                 // Force software rendering
                 player.settings.setMode("loop", true);
 
                 pictureBox.Visible = false;
+               // WindowState = FormWindowState.;
 
-               // player.URL = "F:\\Furniture Display\\Furniture Display\\bin\\Debug\\net8.0-windows\\data\\images\\1\\0\\Feed.mp4";
-               // player.Ctlcontrols.play();
+                // player.URL = "F:\\Furniture Display\\Furniture Display\\bin\\Debug\\net8.0-windows\\data\\images\\1\\0\\Feed.mp4";
+                // player.Ctlcontrols.play();
                 // player.settings.setMode("showFrames", true);
                 // player.URL = @"F:\Furniture Display\Furniture Display\bin\Debug\net8.0-windows\data\images\1\0\Feed.mp4";
                 //player.Ctlcontrols.play();
@@ -148,7 +155,25 @@ namespace MultiMonitorImages
 
             //if (System.IO.File.Exists(imagePath))
             // pictureBox.Image = Image.FromFile(imagePath);
+           // WindowState = FormWindowState.Maximized;
         }
+
+        /*
+        public void ToggleFullscreen(ImageDisplayForm form)
+        {
+            if (form.FormBorderStyle == FormBorderStyle.None)
+            {
+                form.FormBorderStyle = FormBorderStyle.Sizable;
+            }
+            else
+            {
+                form.FormBorderStyle = FormBorderStyle.None;
+            }
+
+
+        }
+        */
+
         public void setvideopath(string path)
 
         {
@@ -167,6 +192,7 @@ namespace MultiMonitorImages
             else
                      SetImage(path);
 
+            
 
 
         }
@@ -175,7 +201,7 @@ namespace MultiMonitorImages
 
             try
             {
-                Mplayer.fullScreen = true;
+               // Mplayer.fullScreen = true;
             }
             catch (COMException)
             {
@@ -214,9 +240,11 @@ namespace MultiMonitorImages
                         pictureBox.Visible = false;
                          player.URL = path;
                         player.Ctlcontrols.play();
-                        // Console.WriteLine(Convert.ToString(Mplayer.playState));
+                   // player.settings.setMode("fullScreen", true);
+                    
+                    // Console.WriteLine(Convert.ToString(Mplayer.playState));
 
-                   // };
+                    // };
 
                 }
 
@@ -232,8 +260,7 @@ namespace MultiMonitorImages
         }
 
 
-        
-
+     
 // ✅ Function to update the image from anywhere (thread-safe)
 public void SetImage(string newImagePath)
         {

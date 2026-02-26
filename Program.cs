@@ -15,7 +15,7 @@ using System.Runtime.CompilerServices;
 
 // See https://aka.ms/new-console-template for more information
 //Console.WriteLine("Hello, World!");
-
+//public event System.Windows.Forms.MouseEventHandler? MouseDoubleClick;
 class drawer_unit
 {
     int current_drawer;
@@ -106,8 +106,22 @@ class drawer_unit
 
 
 
+
 class Program
 {
+    static void ToggleFullscreen(ImageDisplayForm form)
+    {
+        if (form.FormBorderStyle == FormBorderStyle.None)
+        {
+            form.FormBorderStyle = FormBorderStyle.Sizable;
+        }
+        else
+        {
+            form.FormBorderStyle = FormBorderStyle.None;
+        }
+
+
+    }
 
     [STAThread]
     static void Main(string[] args)
@@ -123,7 +137,7 @@ class Program
         Thread[] formThread = new Thread[num_of_units];
         ImageDisplayForm[] forms = new ImageDisplayForm[num_of_units];
                bool[,] last_reading = new bool[num_of_units, drawers_per_unit];
-        ImageDisplayForm new_form = null; // a temporary form used to be passed to function show image .
+        ImageDisplayForm[] new_form = new ImageDisplayForm[num_of_units];  // a temporary form used to be passed to function show image .
 
 
 
@@ -146,7 +160,7 @@ class Program
 
         }
         Thread.Sleep(5000);
-
+        /*
         var mappings = DisplayConfigHelper.DisplayConfigHelper.GetMonitorMappings();
 
         foreach (var screen in Screen.AllScreens)
@@ -165,7 +179,7 @@ class Program
         // string[] fixed_property = MonitorInfo.MonitorInfo.GetMonitorSerialNumbers();
         // string resultWithNewlines = string.Join("\n", fixed_property);
         Thread.Sleep(5000);
-
+        */
 
         //this part is used to rearrange screen bounds according to the array sorted_connection_of_screens
         /*
@@ -288,7 +302,8 @@ class Program
                        Name = name,
                         
                         Text = $"Display {screenIndex + 1}",
-
+                       //this.DoubleClick += (_, __) => ToggleFullscreen(this),
+                        //this.MouseDoubleClick += (_, __) => ToggleFullscreen(this),
                         //MaximumSize = Screen.PrimaryScreen.WorkingArea.Size,
                         //StartPosition = FormStartPosition.Manual,
                         //WindowState = FormWindowState.Maximized,
@@ -299,6 +314,8 @@ class Program
                     //form.
 
                     forms[screenIndex] = form;
+                   // form.DoubleClick += (_, __) => ToggleFullscreen(form);
+                    //form.MouseDoubleClick += (_, __) => ToggleFullscreen(form);
 
                     System.Windows.Forms.Application.Run(forms[screenIndex]);
                 }
@@ -320,8 +337,21 @@ class Program
 
         //ModbusDriver Mbus = new ModbusDriver();
         //Mbus.StartModbusTcpSlave();
+       
 
-
+        Thread.Sleep(3000);
+        forms[0].DoubleClick += (_, __) => ToggleFullscreen(forms[0]);
+        forms[0].MouseDoubleClick += (_, __) => ToggleFullscreen(forms[0]);
+        for (int i = 0; i < num_of_units; i++)
+        {
+            int L = i + 1;
+            for (int k = 0; k < num_of_units; k++)
+            {
+                if (forms[k].Name == L.ToString()) { new_form[i] = forms[k];
+                                                     break; } // getting the corresponding form with the name assigned to it
+            }
+        }
+        forms = new_form;
 
         Thread.Sleep(2000);
         while (true)
@@ -339,23 +369,18 @@ class Program
 
             }//
 
-
-
-
-            
-
             for (int i = 0; i < num_of_units; i++)
 
                 {
-                int L = i + 1;
+               // int L = i + 1;
                 
                 bool current_reading;
-                
+                /*
                 for (int k =0; k < num_of_units; k++ )
                 {
-                    if (forms[k].Name == L.ToString()) { new_form = forms[k]; break; } // getting the corresponding form with the name assigned to it
+                    if (forms[k].Name == L.ToString()) { new_form[i] = forms[k]; break; } // getting the corresponding form with the name assigned to it
                 }
-
+                */
 
                 Console.WriteLine("Unit status :" + (i + 1));
                      bool acc = false;
@@ -370,7 +395,7 @@ class Program
                         try
                         {
                            // drawers[i].show_element(ref forms[i], j + 1);
-                           drawers[i].show_element(ref new_form, j + 1); // assigning the new form
+                           drawers[i].show_element(ref forms[i], j + 1); // assigning the new form
                         }
                         catch (System.NullReferenceException)
                         {
