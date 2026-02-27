@@ -14,10 +14,42 @@ using WMPLib;
 
 
 namespace MultiMonitorImages
+
+
 {
     //public event System.Windows.Forms.MouseEventHandler? MouseDoubleClick;
+
+
     public class ImageDisplayForm : Form
     {
+
+        bool full_screen = true;
+        public void ToggleFullscreen()
+        {
+            if (FormBorderStyle == FormBorderStyle.None)
+            {
+                FormBorderStyle = FormBorderStyle.Sizable;
+                full_screen = false;
+            }
+            else
+            {
+                WindowState = FormWindowState.Maximized;
+                FormBorderStyle = FormBorderStyle.None;
+                                full_screen = true;
+            }
+
+
+        }
+
+        public void ToggleFullscreen_video()
+        {
+            if (player.playState != WMPLib.WMPPlayState.wmppsPlaying)
+            {
+                //player.Ctlcontrols.play();
+                this.player.fullScreen = true;
+            }
+        }
+
 
         [DllImportAttribute("user32.dll")]
         public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int LPAR);
@@ -35,9 +67,51 @@ namespace MultiMonitorImages
                 SendMessage(this.Handle, WM_NCLBUTTONDOWN, HT_CAPTION, 0);
             }
         }
-        
-            
-        
+
+
+        // Source - https://stackoverflow.com/a/38992933
+        // Posted by active92, modified by community. See post 'Timeline' for change history
+        // Retrieved 2026-02-27, License - CC BY-SA 3.0
+
+        public void axWindowsMediaPlayer1_PlayStateChange(object sender, AxWMPLib._WMPOCXEvents_PlayStateChangeEvent e)
+        {
+            if (this.player.playState == WMPLib.WMPPlayState.wmppsPlaying)
+            {
+                this.player.fullScreen = true;
+            }
+        }
+
+        private void Player_DoubleClickEvent(object sender, AxWMPLib._WMPOCXEvents_DoubleClickEvent e)
+        {
+            ToggleFullscreen();
+            if (player.playState != WMPLib.WMPPlayState.wmppsPlaying)
+            {
+                player.Ctlcontrols.play();
+                this.player.fullScreen = true;
+            }
+        }
+        private void Player_MouseDownEvent(
+    object sender,
+    AxWMPLib._WMPOCXEvents_MouseDownEvent e)
+        {
+            if (e.nButton == 2) // 2 = right mouse button
+            {
+                ToggleFullscreen();
+            }
+        }
+
+
+        private void PictureBox_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                ToggleFullscreen();
+            }
+        }
+        private void OnMediaDoubleClick(object? sender, EventArgs e)
+        {
+            ToggleFullscreen();
+        }
 
         private PictureBox pictureBox;
         //private WindowsMediaPlayer player;
@@ -64,7 +138,7 @@ namespace MultiMonitorImages
         AxWindowsMediaPlayer player = new AxWindowsMediaPlayer
         {
             Visible = true,
-            //uiMode  = "full"
+           // uiMode  = "full"
            // fullScreen = true,
         };
 
@@ -77,13 +151,15 @@ namespace MultiMonitorImages
              Bounds = screenBounds;
             TopMost = false;
             //WindowState = FormWindowState.Maximized;
-            FormBorderStyle = FormBorderStyle.None;// to be enabled to remove title bar
+            //FormBorderStyle = FormBorderStyle.None;// to be enabled to remove title bar
             WindowState = FormWindowState.Maximized;
             BackColor = Color.Black;
             
-          
-            //FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            pictureBox = new PictureBox
+
+                   
+
+        //FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+        pictureBox = new PictureBox
             {
                 Dock = DockStyle.Fill,
                 SizeMode = PictureBoxSizeMode.Zoom,
@@ -123,17 +199,19 @@ namespace MultiMonitorImages
             {
                 player.Dock = DockStyle.Fill;
                 player.settings.autoStart = true;
-                player.uiMode = "none"; // hides WMP controls
+               // player.uiMode = "none"; // hides WMP controls
                 player.stretchToFit = true;
                 player.settings.enableErrorDialogs = true;
                 player.settings.autoStart = true;
                 player.stretchToFit = true;
-                player.enableContextMenu = false;
+                player.enableContextMenu = true;
                 player.uiMode = "none";
                 player.settings.mute = false;
                // player.settings.setMode("fullscreen",true) ;
+                //player.PreferredSize.;
                 // Force software rendering
                 player.settings.setMode("loop", true);
+               // player.fullScreen = true;
 
                 pictureBox.Visible = false;
                // WindowState = FormWindowState.;
@@ -155,7 +233,14 @@ namespace MultiMonitorImages
 
             //if (System.IO.File.Exists(imagePath))
             // pictureBox.Image = Image.FromFile(imagePath);
-           // WindowState = FormWindowState.Maximized;
+            // WindowState = FormWindowState.Maximized;
+     
+            pictureBox.MouseDoubleClick += OnMediaDoubleClick;
+            pictureBox.MouseDown += PictureBox_MouseDown;
+            player.MouseDownEvent += Player_MouseDownEvent;
+            //  pictureBox.DoubleClick += OnMediaDoubleClick; // safe redundancy
+            // player.DoubleClickEvent += Player_DoubleClickEvent;
+            // player.DoubleClickEvent += Player_DoubleClickEvent;
         }
 
         /*
@@ -240,8 +325,11 @@ namespace MultiMonitorImages
                         pictureBox.Visible = false;
                          player.URL = path;
                         player.Ctlcontrols.play();
-                   // player.settings.setMode("fullScreen", true);
-                    
+                    //Thread.Sleep(4000);
+                    //player.fullScreen = true;
+                   //ToggleFullscreen_video();
+                    // player.settings.setMode("fullScreen", true);
+
                     // Console.WriteLine(Convert.ToString(Mplayer.playState));
 
                     // };
@@ -260,9 +348,11 @@ namespace MultiMonitorImages
         }
 
 
-     
-// ✅ Function to update the image from anywhere (thread-safe)
-public void SetImage(string newImagePath)
+
+        // ✅ Function to update the image from anywhere (thread-safe)
+
+  
+        public void SetImage(string newImagePath)
         {
             if (InvokeRequired)
             {
@@ -294,4 +384,5 @@ public void SetImage(string newImagePath)
         }
        
     }
+
 }

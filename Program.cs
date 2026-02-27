@@ -109,19 +109,7 @@ class drawer_unit
 
 class Program
 {
-    static void ToggleFullscreen(ImageDisplayForm form)
-    {
-        if (form.FormBorderStyle == FormBorderStyle.None)
-        {
-            form.FormBorderStyle = FormBorderStyle.Sizable;
-        }
-        else
-        {
-            form.FormBorderStyle = FormBorderStyle.None;
-        }
-
-
-    }
+  
 
     [STAThread]
     static void Main(string[] args)
@@ -302,13 +290,13 @@ class Program
                        Name = name,
                         
                         Text = $"Display {screenIndex + 1}",
-                       //this.DoubleClick += (_, __) => ToggleFullscreen(this),
+                        //this.DoubleClick += (_, __) => ToggleFullscreen(this),
                         //this.MouseDoubleClick += (_, __) => ToggleFullscreen(this),
                         //MaximumSize = Screen.PrimaryScreen.WorkingArea.Size,
                         //StartPosition = FormStartPosition.Manual,
                         //WindowState = FormWindowState.Maximized,
                         // Bounds = screens[screenIndex].Bounds // << position form on that monitor
-
+                        FormBorderStyle = FormBorderStyle.None,
                         //MouseDown += new MouseEventHandler(move_window),
                     };
                     //form.
@@ -340,8 +328,8 @@ class Program
        
 
         Thread.Sleep(3000);
-        forms[0].DoubleClick += (_, __) => ToggleFullscreen(forms[0]);
-        forms[0].MouseDoubleClick += (_, __) => ToggleFullscreen(forms[0]);
+       // forms[0].DoubleClick += (_, __) => ToggleFullscreen(forms[0]);
+        //forms[0].MouseDoubleClick += (_, __) => ToggleFullscreen(forms[0]);
         for (int i = 0; i < num_of_units; i++)
         {
             int L = i + 1;
@@ -350,6 +338,9 @@ class Program
                 if (forms[k].Name == L.ToString()) { new_form[i] = forms[k];
                                                      break; } // getting the corresponding form with the name assigned to it
             }
+           // forms[i].SetImage("");
+            //forms[i].ToggleFullscreen();
+            //forms[i].SetImage("");
         }
         forms = new_form;
 
@@ -442,7 +433,7 @@ class Program
 
 
 
-
+               // forms[i].axWindowsMediaPlayer1_PlayStateChange();
 
             }
 
@@ -450,7 +441,7 @@ class Program
 
 
             Thread.Sleep(1000);
-
+           
 
 
         }
